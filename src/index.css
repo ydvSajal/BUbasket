@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mobile scroll fixes */
+html, body, #root {
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base system colors */
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    /* Brand-inspired primary */
+    --primary: 278 84% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Elevated secondary using brand palette */
+    --secondary: 278 15% 96%;
+    --secondary-foreground: 278 84% 15%;
+
+    /* Subtle muted tones */
+    --muted: 278 8% 96%;
+    --muted-foreground: 278 12% 45%;
+
+    /* Accent using secondary brand color */
+    --accent: 328 87% 94%;
+    --accent-foreground: 328 87% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Refined borders and inputs */
+    --border: 278 12% 91%;
+    --input: 278 12% 91%;
+    --ring: 278 84% 58%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar using brand palette */
+    --sidebar-background: 278 5% 98%;
+    --sidebar-foreground: 278 20% 15%;
+    --sidebar-primary: 278 84% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 278 12% 94%;
+    --sidebar-accent-foreground: 278 84% 15%;
+    --sidebar-border: 278 12% 87%;
+    --sidebar-ring: 278 84% 58%;
+
+    /* BU_Basket brand tokens - Enhanced color harmony */
+    --brand: 278 84% 58%; /* Primary violet */
+    --brand-2: 328 87% 60%; /* Complementary pink */
+    --brand-light: 278 84% 90%; /* Light brand variant */
+    --success: 152 69% 45%; /* Harmonious green */
+    --success-2: 168 65% 43%; /* Complementary teal */
+    --warning: 45 93% 58%; /* Warm yellow */
+    --info: 217 91% 60%; /* Harmonious blue */
+
+    /* Enhanced gradients with atmospheric effects */
+    --gradient-hero: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--brand) / 0.15), transparent 70%),
+      linear-gradient(180deg, 
+        hsl(var(--background)), 
+        hsl(var(--brand) / 0.02) 50%, 
+        hsl(var(--success) / 0.03) 80%,
+        hsl(var(--background))
+      );
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand)), hsl(var(--brand-2)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-2)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--brand) / 0.02));
+    --gradient-hover: linear-gradient(135deg, hsl(var(--brand) / 0.95), hsl(var(--brand-2) / 0.95));
+    --gradient-mesh: 
+      radial-gradient(at 40% 20%, hsl(var(--brand) / 0.05) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsl(var(--brand-2) / 0.04) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsl(var(--success) / 0.03) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, hsl(var(--info) / 0.02) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsl(var(--brand) / 0.02) 0px, transparent 50%),
+      radial-gradient(at 80% 100%, hsl(var(--success) / 0.03) 0px, transparent 50%),
+      radial-gradient(at 0% 0%, hsl(var(--brand-2) / 0.02) 0px, transparent 50%);
+
+    /* Refined shadows & motion */
+    --shadow-elegant: 0 8px 32px -8px hsl(var(--brand) / 0.15);
+    --shadow-glow: 0 0 32px hsl(var(--brand-2) / 0.25);
+    --shadow-card: 0 2px 8px -2px hsl(var(--foreground) / 0.1);
+    --shadow-hover: 0 8px 25px -5px hsl(var(--brand) / 0.25);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Base system colors - dark */
+    --background: 224 71% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 224 71% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 224 71% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 278 84% 65%;
+    --primary-foreground: 224 71% 4%;
+
+    --secondary: 278 15% 15%;
+    --secondary-foreground: 278 84% 85%;
+
+    --muted: 278 8% 15%;
+    --muted-foreground: 278 12% 65%;
+
+    --accent: 328 87% 15%;
+    --accent-foreground: 328 87% 85%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 278 12% 18%;
+    --input: 278 12% 18%;
+    --ring: 278 84% 65%;
+
+    --sidebar-background: 278 20% 8%;
+    --sidebar-foreground: 278 8% 85%;
+    --sidebar-primary: 278 84% 65%;
+    --sidebar-primary-foreground: 224 71% 4%;
+    --sidebar-accent: 278 12% 12%;
+    --sidebar-accent-foreground: 278 84% 85%;
+    --sidebar-border: 278 12% 15%;
+    --sidebar-ring: 278 84% 65%;
+
+    /* Brand tokens - enhanced for dark mode */
+    --brand: 278 84% 65%;
+    --brand-2: 328 87% 68%;
+    --brand-light: 278 84% 25%;
+    --success: 152 69% 50%;
+    --success-2: 168 65% 48%;
+    --warning: 45 93% 63%;
+    --info: 217 91% 65%;
+
+    /* Dark mode gradients with enhanced atmosphere */
+    --gradient-hero: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--brand) / 0.2), transparent 70%),
+      linear-gradient(180deg, 
+        hsl(var(--background)), 
+        hsl(var(--brand) / 0.05) 40%, 
+        hsl(var(--success) / 0.08) 70%,
+        hsl(var(--background))
+      );
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand)), hsl(var(--brand-2)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-2)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--brand) / 0.05));
+    --gradient-hover: linear-gradient(135deg, hsl(var(--brand) / 0.95), hsl(var(--brand-2) / 0.95));
+    --gradient-mesh: 
+      radial-gradient(at 40% 20%, hsl(var(--brand) / 0.1) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsl(var(--brand-2) / 0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsl(var(--success) / 0.06) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, hsl(var(--info) / 0.04) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsl(var(--brand) / 0.05) 0px, transparent 50%),
+      radial-gradient(at 80% 100%, hsl(var(--success) / 0.06) 0px, transparent 50%),
+      radial-gradient(at 0% 0%, hsl(var(--brand-2) / 0.04) 0px, transparent 50%);
+
+    /* Dark mode shadows */
+    --shadow-elegant: 0 8px 32px -8px hsl(var(--brand) / 0.25);
+    --shadow-glow: 0 0 32px hsl(var(--brand-2) / 0.35);
+    --shadow-card: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-hover: 0 8px 25px -5px hsl(var(--brand) / 0.35);
+  }
+}
+
+@layer base {
+  /* Cab Pool: neutral surfaces, near-black ink, taxi yellow for actions. */
+  .cab-theme {
+    --background: 220 14% 96%;
+    --foreground: 220 18% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 18% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 18% 11%;
+    --primary: 45 100% 52%;
+    --primary-foreground: 220 18% 11%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 18% 11%;
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 9% 38%;
+    --accent: 45 100% 90%;
+    --accent-foreground: 220 18% 11%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 86%;
+    --input: 220 13% 80%;
+    --ring: 220 18% 11%;
+    --radius: 0.625rem;
+  }
+
+  /* Page background is grey here, so fields stay white. */
+  .cab-theme input,
+  .cab-theme textarea {
+    background-color: hsl(var(--card));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background-image: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-success {
+    background-image: var(--gradient-success);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .bg-gradient-hover { background: var(--gradient-hover); }
+  .bg-gradient-mesh { background: var(--gradient-mesh); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-hover { box-shadow: var(--shadow-hover); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  .transition-bounce { transition: var(--transition-bounce); }
+  
+  /* Interactive elements */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-hover;
+  }
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-glow;
+  }
+  
+  /* Atmospheric background effects */
+  .bg-atmospheric {
+    background: var(--gradient-mesh), hsl(var(--background));
+    position: relative;
+  }
+}
